@@ -1,0 +1,9 @@
+# WhisperX local transcription stack. Install into a dedicated venv on the
+# GPU / Apple-Silicon box:
+#   python3 -m venv .venv-whisperx && source .venv-whisperx/bin/activate
+#   pip install -r scripts/requirements-whisperx.txt
+#
+# whisperx pulls in faster-whisper (CTranslate2), torch, and the alignment
+# models. Diarization additionally requires a Hugging Face token with access to
+# the pyannote speaker-diarization models.
+whisperx>=3.1.1
