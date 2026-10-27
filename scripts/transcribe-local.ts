@@ -49,7 +49,7 @@ async function main() {
   console.log(`\nfirst 12 words with timestamps:`);
   for (const w of result.words.slice(0, 12)) {
     const sp = w.speaker ? ` [${w.speaker}]` : "";
-    console.log(`  ${w.start.toFixed(2)}–${w.end.toFixed(2)}  ${w.text}${sp}`);
+    console.log(`  ${w.start.toFixed(2)} to ${w.end.toFixed(2)}  ${w.text}${sp}`);
   }
 }
 

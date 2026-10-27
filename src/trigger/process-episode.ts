@@ -60,7 +60,7 @@ export const processEpisode = task({
 
       const transcription = await transcribe(episode.audio_url);
       // transcription.words now carries word-level timestamps (+ speakers when
-      // diarization ran) — used in Phase 2 to snap clip cuts to word boundaries
+      // diarization ran), used in Phase 2 to snap clip cuts to word boundaries
       // and drive karaoke captions in Remotion.
 
       await supabase

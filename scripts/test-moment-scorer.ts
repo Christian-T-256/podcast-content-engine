@@ -54,7 +54,7 @@ async function main() {
   moments.forEach((m, i) => {
     const s = m.scores;
     console.log(
-      `#${i + 1}  [${m.overall}]  ${m.title}   (${m.start}–${m.end})`
+      `#${i + 1}  [${m.overall}]  ${m.title}   (${m.start} to ${m.end})`
     );
     console.log(
       `     hook ${s.hook} · emo ${s.emotion} · contro ${s.controversy} · humor ${s.humor} · payoff ${s.payoff} · standalone ${s.standalone} · quote ${s.quotability}`

@@ -86,7 +86,7 @@ export function ClipCandidates({ initial }: { initial: ClipCandidate[] }) {
                 </span>
               </div>
               <span className="text-xs text-gray-400 font-mono whitespace-nowrap ml-3">
-                {clip.start_time}–{clip.end_time}
+                {clip.start_time} to {clip.end_time}
               </span>
             </div>
 

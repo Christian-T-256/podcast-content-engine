@@ -3,7 +3,7 @@ import { slack } from "./slack";
 import { sms } from "./sms";
 import { NotificationPreferences } from "@/types/database";
 
-// Unified notification dispatcher — handles both operator (Slack) and client (SMS/email) notifications
+// Unified notification dispatcher, handles both operator (Slack) and client (SMS/email) notifications
 
 interface NotifyOptions {
   showId: string;

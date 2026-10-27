@@ -223,7 +223,7 @@ export default function EpisodeDetailPage() {
         </div>
       </div>
 
-      {/* Clip Candidates — ranked by predicted short-form performance */}
+      {/* Clip Candidates, ranked by predicted short-form performance */}
       <ClipCandidates initial={clipCandidates} />
 
       {/* Content Type Filter */}

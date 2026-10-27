@@ -153,7 +153,7 @@ Episode: ${episodeTitle}
 Summary: ${extraction.episode_summary}
 Key Topics: ${extraction.key_topics.join(", ")}
 Quotable Moments:
-${extraction.quotable_moments.map((q) => `- "${q.quote}" — ${q.speaker} (${q.context})`).join("\n")}
+${extraction.quotable_moments.map((q) => `- "${q.quote}", ${q.speaker} (${q.context})`).join("\n")}
 Actionable Advice:
 ${extraction.actionable_advice.map((a) => `- ${a}`).join("\n")}
 ${extraction.guest_info ? `Guest: ${extraction.guest_info.name}, ${extraction.guest_info.title} at ${extraction.guest_info.company}` : ""}

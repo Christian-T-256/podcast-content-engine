@@ -206,7 +206,7 @@ create policy "templates_manage" on prompt_templates for all using (
 -- SERVICE ROLE BYPASS (for Trigger.dev jobs)
 -- ============================================
 -- Trigger.dev jobs use the service_role key which bypasses RLS.
--- This is intentional — pipeline jobs need to read/write across all shows.
+-- This is intentional. Pipeline jobs need to read/write across all shows.
 
 -- ============================================
 -- UPDATED_AT TRIGGER

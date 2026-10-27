@@ -3,7 +3,7 @@
 -- ============================================
 -- Scored short-form clip moments produced by the moment-scorer
 -- (src/lib/anthropic/score-moments.ts). One row per candidate clip.
--- Distinct from content_pieces (which are text outputs) — these carry a
+-- Distinct from content_pieces (which are text outputs), these carry a
 -- time window, axis scores, and the visual brief needed to render the clip.
 
 create type clip_status as enum (

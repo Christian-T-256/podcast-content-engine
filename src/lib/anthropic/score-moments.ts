@@ -9,14 +9,14 @@ import type { ModelKey } from "./client";
 // most likely to perform as short-form video: the funny, polarizing, emotionally
 // charged, scroll-stopping moments. This is the default shipping selector;
 // Tribe v2 / Neurons layer on top later (see the plan). Schema-enforced tool-use
-// so the output is always well-typed — no JSON.parse guessing.
+// so the output is always well-typed, no JSON.parse guessing.
 
 export interface MomentScores {
-  /** Strength of the first ~2 seconds — does it stop the scroll? Weighted highest. */
+  /** Strength of the first ~2 seconds: does it stop the scroll? Weighted highest. */
   hook: number;
   /** Intensity of emotional response (joy, anger, awe, sadness, surprise). */
   emotion: number;
-  /** Polarization — does it take a side people will argue about? */
+  /** Polarization: does it take a side people will argue about? */
   controversy: number;
   /** Is it actually funny / does it land a laugh? */
   humor: number;
@@ -48,7 +48,7 @@ export interface ScoredMoment {
   overall: number;
 }
 
-// Hook is king on short-form — the first 2s decide the scroll. Emotion + payoff
+// Hook is king on short-form, the first 2s decide the scroll. Emotion + payoff
 // next. Weights sum to 1.0; tune here as we learn what actually performs.
 const SCORE_WEIGHTS: Record<keyof MomentScores, number> = {
   hook: 0.3,
@@ -156,23 +156,23 @@ const SYSTEM_PROMPT = `You are a short-form video editor who has cut thousands o
 
 You are NOT summarizing. You are hunting for the handful of moments that make someone stop scrolling, react, and share. The best clips are usually one of: a genuinely funny exchange, a contrarian or polarizing take, a surprisingly vulnerable or emotional beat, a counterintuitive insight with a clean payoff, or a quotable one-liner.
 
-Score each candidate 0-100 on every axis. Be honest and spread your scores — most of a transcript is filler and should not be returned at all. A 90+ on an axis means it is exceptional on that axis specifically:
+Score each candidate 0-100 on every axis. Be honest and spread your scores. Most of a transcript is filler and should not be returned at all. A 90+ on an axis means it is exceptional on that axis specifically:
 - hook: would the first ~2 seconds stop a scroll on their own?
 - emotion: how strong is the emotional response (laughter, anger, awe, sadness, surprise)?
-- controversy: how polarizing is it — will people take sides and argue in the comments?
+- controversy: how polarizing is it: will people take sides and argue in the comments?
 - humor: is it actually funny?
 - payoff: does it resolve into something satisfying or loopable, not a dangling thought?
 - standalone: does it make sense to someone who never heard the episode?
 - quotability: is there a screenshot-worthy, repeatable line?
 
 For each moment also give:
-- a tight clip window (start/end, MM:SS) that captures the moment with a clean in and out — clips should usually be 15-60 seconds,
+- a tight clip window (start/end, MM:SS) that captures the moment with a clean in and out. Clips should usually be 15-60 seconds,
 - the verbatim transcript excerpt,
 - a one-sentence rationale for WHY it performs,
 - the words to emphasize in karaoke captions,
-- 1-3 short B-roll / AI-visual prompts that would make the clip more watchable (literal or clever/figurative — e.g. for an abstract point, a vivid metaphorical visual).
+- 1-3 short B-roll / AI-visual prompts that would make the clip more watchable (literal or clever/figurative, e.g. for an abstract point, a vivid metaphorical visual).
 
-Return only real candidates via the save_scored_moments tool. Quality over quantity — 3 great clips beat 8 mediocre ones.`;
+Return only real candidates via the save_scored_moments tool. Quality over quantity: 3 great clips beat 8 mediocre ones.`;
 
 export interface ScoreMomentsOptions {
   transcript: string;

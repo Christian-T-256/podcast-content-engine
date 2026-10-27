@@ -1,5 +1,5 @@
 // Unified transcription shape, engine-agnostic. The headline addition over the
-// old Deepgram-only result is `words` — word-level timestamps, which are what
+// old Deepgram-only result is `words`, word-level timestamps, which are what
 // let clip windows snap to exact cut points and power karaoke captions in
 // Remotion. Both the local WhisperX engine and the Deepgram fallback map into
 // this type, so the pipeline never cares which produced it.

@@ -2,10 +2,10 @@ import Anthropic from "@anthropic-ai/sdk";
 
 // Shared Anthropic client + model routing for all lib/anthropic modules.
 // (extract.ts / generate.ts predate this and keep local copies; fold them in
-// during a later cleanup pass — not worth the churn mid-phase.)
+// during a later cleanup pass, not worth the churn mid-phase.)
 //
 // Lazily constructed: building the SDK client reads ANTHROPIC_API_KEY from the
-// env, so we must not do it at import time — standalone scripts load .env after
+// env, so we must not do it at import time, standalone scripts load .env after
 // importing. getAnthropic() defers construction to first use.
 let _client: Anthropic | null = null;
 export function getAnthropic(): Anthropic {
@@ -22,7 +22,7 @@ export const MODELS = {
 export type ModelKey = keyof typeof MODELS;
 
 // Pulls a forced tool_use input out of a message. Throws loudly if the model
-// didn't call the tool — a hard failure beats a silently malformed result.
+// didn't call the tool, a hard failure beats a silently malformed result.
 export function extractToolInput<T>(
   message: Anthropic.Message,
   toolName: string

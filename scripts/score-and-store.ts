@@ -1,6 +1,6 @@
 /**
  * Scores a transcript and stores the clip candidates in Supabase against a
- * show — proving the full pipeline DB round-trip without needing Trigger.dev.
+ * show, proving the full pipeline DB round-trip without needing Trigger.dev.
  *
  *   npx tsx scripts/score-and-store.ts [transcriptPath] [showSlug]
  *
@@ -54,7 +54,7 @@ async function main() {
     .from("episodes")
     .insert({
       show_id: show.id,
-      title: `Test episode — ${new Date().toISOString().slice(0, 16)}`,
+      title: `Test episode: ${new Date().toISOString().slice(0, 16)}`,
       audio_url: "manual://sample-transcript",
       transcript,
       status: "generated",
@@ -82,9 +82,9 @@ async function main() {
 
   console.log("\nRead back from DB:");
   for (const c of stored ?? []) {
-    console.log(`  [${c.overall}] ${c.title}  (${c.start_time}–${c.end_time})  · ${c.status}`);
+    console.log(`  [${c.overall}] ${c.title}  (${c.start_time} to ${c.end_time})  · ${c.status}`);
   }
-  console.log(`\n✓ Round-trip complete. View at /episodes/${episode.id} once the app is running.`);
+  console.log(`\nRound-trip complete. View at /episodes/${episode.id} once the app is running.`);
 }
 
 main().catch((err) => {

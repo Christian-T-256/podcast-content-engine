@@ -141,7 +141,7 @@ export default function ContentPage() {
                   <td className="px-6 py-4 text-sm text-gray-500">
                     {piece.scheduled_at
                       ? new Date(piece.scheduled_at).toLocaleString()
-                      : "—"}
+                      : "n/a"}
                   </td>
                   <td className="px-6 py-4 text-sm text-gray-500">
                     {formatRelativeDate(piece.created_at)}

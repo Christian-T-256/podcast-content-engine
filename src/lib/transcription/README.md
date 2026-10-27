@@ -1,7 +1,7 @@
 # Transcription layer
 
 Engine-agnostic transcription. The pipeline calls `transcribe(audioUrl)` and
-gets back a unified [`Transcription`](./types.ts) — `transcript`, `duration`,
+gets back a unified [`Transcription`](./types.ts): `transcript`, `duration`,
 **word-level `words`** (the key capability for clip cuts + captions), and
 `segments`, regardless of which engine ran.
 
@@ -42,13 +42,13 @@ npx tsx scripts/transcribe-local.ts path/to/episode.mp3
 | `WHISPERX_MODEL` | `large-v3` | whisper model size |
 | `WHISPERX_DEVICE` | `auto` | `auto`/`cuda`/`cpu` |
 | `TRANSCRIPTION_DIARIZE` | on | set `false` to skip diarization |
-| `HUGGINGFACE_TOKEN` | — | required for pyannote diarization |
+| `HUGGINGFACE_TOKEN` | none | required for pyannote diarization |
 
 ## Apple Silicon (M-series) note
 
 faster-whisper/CTranslate2 has no Metal backend, so WhisperX runs on **CPU**
 there (functional, slower). For max speed on Apple Silicon, whisper.cpp (Metal)
-is the alternative engine — drop in a `whisper-cpp.ts` that returns the same
+is the alternative engine. Drop in a `whisper-cpp.ts` that returns the same
 `Transcription` shape and the rest of the pipeline is unchanged.
 
 ## How it flows

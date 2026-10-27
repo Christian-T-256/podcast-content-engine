@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-WhisperX runner — transcribe + word-level align (+ optional diarization).
+WhisperX runner, transcribe + word-level align (+ optional diarization).
 
 Invoked as a subprocess by src/lib/transcription/whisper-local.ts. Reads an
 audio file, writes a single JSON object to --output:
@@ -17,11 +17,11 @@ Setup (run on the GPU/Apple-Silicon box):
   pip install -r scripts/requirements-whisperx.txt
 
 Notes:
-- On NVIDIA: device=cuda, compute_type=float16 — fast.
+- On NVIDIA: device=cuda, compute_type=float16 (fast).
 - On Apple Silicon (M-series): faster-whisper/CTranslate2 has no Metal backend,
   so it runs on CPU (device=cpu, compute_type=int8). Still works; just slower.
-  For max speed on Apple Silicon, whisper.cpp (Metal) is the alternative engine —
-  the Node interface is identical, so swapping later is trivial.
+  For max speed on Apple Silicon, whisper.cpp (Metal) is the alternative engine.
+  The Node interface is identical, so swapping later is trivial.
 - Diarization needs a Hugging Face token with access to pyannote models.
 """
 import argparse

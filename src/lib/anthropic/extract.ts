@@ -7,7 +7,7 @@ const client = new Anthropic();
 // "Return ONLY the JSON object" + JSON.parse pattern, which is banned in this
 // workspace (it produced a ~1% parse-error rate that shipped as silent
 // failures). The model is forced to call this tool, so the response is always
-// a well-typed object matching EpisodeExtraction — no markdown stripping, no
+// a well-typed object matching EpisodeExtraction, no markdown stripping, no
 // json.loads guessing.
 const EXTRACTION_TOOL: Anthropic.Tool = {
   name: "save_episode_extraction",
@@ -96,7 +96,7 @@ const EXTRACTION_TOOL: Anthropic.Tool = {
 };
 
 // Pulls the forced tool_use input out of a message. Throws loudly if the model
-// somehow didn't call the tool — better a hard failure than a silent bad row.
+// somehow didn't call the tool, better a hard failure than a silent bad row.
 function extractToolInput<T>(message: Anthropic.Message, toolName: string): T {
   for (const block of message.content) {
     if (block.type === "tool_use" && block.name === toolName) {

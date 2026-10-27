@@ -59,13 +59,13 @@ export async function sendSlackNotification(
 export const slack = {
   episodeDetected: (showName: string, episodeTitle: string) =>
     sendSlackNotification(
-      `*${showName}* — New episode detected: "${episodeTitle}"`,
+      `*${showName}*: New episode detected: "${episodeTitle}"`,
       "info"
     ),
 
   transcriptionComplete: (showName: string, episodeTitle: string) =>
     sendSlackNotification(
-      `*${showName}* — Transcription complete for "${episodeTitle}"`,
+      `*${showName}*: Transcription complete for "${episodeTitle}"`,
       "info"
     ),
 
@@ -76,14 +76,14 @@ export const slack = {
     dashboardUrl: string
   ) =>
     sendSlackNotification(
-      `*${showName}* — ${pieceCount} content pieces generated for "${episodeTitle}". Ready for review.`,
+      `*${showName}*: ${pieceCount} content pieces generated for "${episodeTitle}". Ready for review.`,
       "info",
       dashboardUrl
     ),
 
   contentApproved: (showName: string, episodeTitle: string, pieceCount: number) =>
     sendSlackNotification(
-      `*${showName}* — ${pieceCount} pieces approved for "${episodeTitle}"`,
+      `*${showName}*: ${pieceCount} pieces approved for "${episodeTitle}"`,
       "info"
     ),
 
@@ -93,7 +93,7 @@ export const slack = {
     episodeTitle: string
   ) =>
     sendSlackNotification(
-      `*${showName}* — Content published to ${platform} for "${episodeTitle}"`,
+      `*${showName}*: Content published to ${platform} for "${episodeTitle}"`,
       "info"
     ),
 
@@ -104,21 +104,21 @@ export const slack = {
     dashboardUrl: string
   ) =>
     sendSlackNotification(
-      `*${showName}* — Publishing to ${platform} FAILED: ${error}`,
+      `*${showName}*: Publishing to ${platform} FAILED: ${error}`,
       "error",
       dashboardUrl
     ),
 
   reviewReminder: (showName: string, episodeTitle: string, dashboardUrl: string) =>
     sendSlackNotification(
-      `*${showName}* — Content for "${episodeTitle}" hasn't been reviewed in 48 hours`,
+      `*${showName}*: Content for "${episodeTitle}" hasn't been reviewed in 48 hours`,
       "warning",
       dashboardUrl
     ),
 
   pipelineError: (showName: string, stage: string, error: string) =>
     sendSlackNotification(
-      `*${showName}* — Pipeline error at ${stage}: ${error}`,
+      `*${showName}*: Pipeline error at ${stage}: ${error}`,
       "error"
     ),
 };
